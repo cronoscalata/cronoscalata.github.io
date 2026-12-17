@@ -397,24 +397,6 @@ function roadside(world, add, snow, R) {
       R() * 0.6,
     )
   }
-  function label(s, text, side) {
-    const x = side * 3.95
-    for (const sign of [-1, 1])
-      add(point(s, x + sign * 0.71, 0.88), [0.06, 2.16, 0.06], 0x979e99, -direction(s))
-    board(s, x, 1.782, 2.43, 0.67, text, () =>
-      canvas(520, 144, (c, w, h) => {
-        c.fillStyle = '#f6f5ea'
-        c.fillRect(0, 0, w, h)
-        c.fillStyle = '#114d71'
-        c.fillRect(5, 5, w - 10, h - 10)
-        c.fillStyle = '#fffef9'
-        c.font = '800 79px Cond,sans-serif'
-        c.textAlign = 'center'
-        c.fillText(text, w / 2, 97, w - 35)
-      }),
-    )
-  }
-  label(87, 'SAN GIACOMO', 1)
   // Paddock tents along the margin of the San Marco plateau.
   for (let j = 0; j < 5; j++) {
     const s = 6 + j * 15,
