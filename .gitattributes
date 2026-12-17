@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.woff2 binary
+*.webp binary
+*.bin binary
+*.npz binary
+game/vendor/three/*.js linguist-vendored
+game/data/course.js linguist-generated

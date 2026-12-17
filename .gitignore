@@ -1,0 +1,25 @@
+# Dependencies and reproducible output
+node_modules/
+dist/
+coverage/
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Optional geography tools
+__pycache__/
+*.py[cod]
+.venv/
+tools/geography/full/
+tools/geography/output/
+release/
+tools/verification/frames/

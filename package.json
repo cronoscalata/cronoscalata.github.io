@@ -1,0 +1,15 @@
+{
+  "name": "cronoscalata",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 3D time trial on SP76 between San Marco and San Giacomo.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/serve.mjs --dev",
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node test/race.mjs && node test/handling.mjs && node test/scene.mjs",
+    "verify": "npm test && npm run build && node scripts/smoke.mjs"
+  }
+}

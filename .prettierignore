@@ -1,0 +1,8 @@
+game/vendor/
+game/data/
+tools/geography/input/
+tools/geography/output/
+dist/
+release/
+package-lock.json
+tools/verification/package-lock.json
