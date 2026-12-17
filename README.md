@@ -2,6 +2,8 @@
 
 A 3D hill-climb time trial from Colle San Marco to San Giacomo in Ascoli Piceno, Italy. The 5.031 km course rises from 705 m to 1,085 m. Choose a vintage compact, a Gran Turismo or a single-seater. Each car has six combinations of daylight, darkness, dry roads, rain and snow.
 
+Created by [Fabio Mariani](https://fabiomariani.github.io/).
+
 **The editable game lives in `game/`.** The game, tests and build scripts run independently of any hosting service. The included source samples can regenerate the road and terrain offline. Read [Geography and licences](docs/GEOGRAPHY.md) before changing or redistributing those data.
 
 ## Start here
