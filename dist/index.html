@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Cronoscalata · Hill Climb</title>
+    <meta name="theme-color" content="#101e29" />
+    <meta
+      name="description"
+      content="Race a vintage compact, a Gran Turismo or a single-seater from San Marco to San Giacomo in this Italian hill climb time trial."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="media/title.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="media/stage0.webp" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/hud.css" />
+  </head>
+  <body>
+    <svg
+      style="position: absolute; width: 0; height: 0; pointer-events: none"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4.7" />
+          <path
+            d="M12 1v2.5m0 17V23M1 12h2.5m17 0H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"
+          />
+        </symbol>
+        <symbol id="moon" viewBox="0 0 24 24">
+          <path d="M20.9 14.2a9.3 9.3 0 0 1-11.2-11A9.2 9.2 0 1 0 20.9 14.2Z" />
+          <path d="M18 2v5m-2.5-2.5h5" />
+        </symbol>
+        <symbol id="cloud" viewBox="0 0 24 24">
+          <path d="M7.5 18.5h10a4.7 4.7 0 0 0 .4-9.4 6.7 6.7 0 0 0-12.8 1.2 4.1 4.1 0 0 0 .6 8.2z" />
+        </symbol>
+        <symbol id="rain" viewBox="0 0 24 24">
+          <path
+            d="M5 14a4 4 0 0 1 .3-7.9 6.4 6.4 0 0 1 12.2 0 4.3 4.3 0 0 1 1.4 8.4M9 13l-2 5m7-5-3.5 9m7-5-1.6 4"
+          />
+        </symbol>
+        <symbol id="snow" viewBox="0 0 24 24">
+          <path
+            d="M12 1v22M2.5 6.5l19 11m-19 0 19-11M9 3l3 2.5L15 3M9 21l3-2.5 3 2.5M3 10l3.5-1.2L6 5m12 14-.5-3.8L21 14M3 14l3.5 1.2L6 19M18 5l-.5 3.8L21 10"
+          />
+        </symbol>
+        <symbol id="audio" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M1 8h4l6-5h1v18h-1l-6-5H1z" />
+          <path d="M15.5 8a6 6 0 0 1 0 8m3.3-11a10.7 10.7 0 0 1 0 14" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M1 8h4l6-5h1v18h-1l-6-5H1z" />
+          <path d="m16 9 6 6m0-6-6 6" />
+        </symbol>
+        <symbol id="gamepad" viewBox="0 0 24 24">
+          <path
+            d="M7.5 5.5h9c2.6 0 4.1 1.8 4.5 4l1.5 7.1c.4 2.7-2 3.7-3.6 2l-3.5-3.7H8.6l-3.5 3.7c-1.6 1.7-4 .7-3.6-2L3 9.5c.4-2.2 1.9-4 4.5-4Z"
+          />
+          <path d="M5.5 10.4h4m-2-2v4m8.2-1.2h.1m2-2h.1" />
+        </symbol>
+        <symbol id="trophy" viewBox="0 0 24 24">
+          <path
+            d="M6.5 3h11v5c0 4.9-2.8 7.2-5.5 7.2S6.5 12.9 6.5 8zM6.5 5H2.2c0 5 1.8 7 6 7.5M17.5 5h4.3c0 5-1.8 7-6 7.5M12 15.5V19m-4 2h8"
+          />
+        </symbol>
+        <symbol id="road" viewBox="0 0 24 24">
+          <path d="M8 3 2 21M16 3l6 18M12 4v2m0 4v3m0 4v4" />
+        </symbol>
+        <symbol id="uphill" viewBox="0 0 24 24">
+          <path d="m1 20 9-16 9 16H1Zm13-9 3-4 6 13h-4M7 10l3 2 3-2" />
+        </symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path
+            stroke="none"
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M12 1A8.6 8.6 0 0 0 3.4 9.6C3.4 15 12 23 12 23s8.6-8 8.6-13.4A8.6 8.6 0 0 0 12 1m0 5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7"
+          />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+          <path stroke-width="3.3" d="m5 12 4.7 4.7L19 7" />
+        </symbol>
+        <symbol id="flag" viewBox="0 0 28 26">
+          <g stroke="none" fill="currentColor">
+            <path
+              d="M5 2h2.5l-5 23H0zM9 2h5l-1 5H8zm10 0h5l-1 5h-5zM13 7h5l-1 5h-5zm10 0h5l-1 5h-5zM7 12h5l-1 5H6zm10 0h5l-1 5h-5z"
+            />
+          </g>
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7.5 5v14m9-14v14" /></symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="14" r="8" />
+          <path d="M10 2h4m-2 1v2m0 5v4l3 1m3-7 2-2" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></symbol>
+        <symbol id="collapse" viewBox="0 0 24 24">
+          <path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6" />
+        </symbol>
+        <symbol id="camera" viewBox="0 0 24 24">
+          <path d="M3 7h4l2-3h6l2 3h4q1 0 1 1v11q0 1-1 1H3q-1 0-1-1V8q0-1 1-1Z" />
+          <circle cx="12" cy="13" r="4" />
+        </symbol>
+        <symbol id="map" viewBox="0 0 24 24">
+          <path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3Zm6-3v15m8-12v15" />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="menu">
+      <div class="scene">
+        <div id="cover">
+          <img class="stage current" fetchpriority="high" src="media/stage0.webp" alt="" />
+          <img class="stage" src="media/stage1.webp" alt="" />
+          <img class="stage" src="media/stage2.webp" alt="" />
+        </div>
+        <canvas id="atmosphere" aria-hidden="true"></canvas>
+        <div class="hero">
+          <div class="locale"><i class="italy"></i>ASCOLI PICENO<span>•</span>ITALY</div>
+          <h1 aria-label="Cronoscalata"><span>Crono</span><span>scalata</span></h1>
+          <div class="route">
+            <svg><use href="#pin" /></svg>San Marco<svg class="direction" viewBox="0 0 34 14">
+              <path d="M1 7h31m-6-6 6 6-6 6" /></svg
+            >San Giacomo
+          </div>
+        </div>
+        <nav class="utility" aria-label="Game options">
+          <button
+            class="round"
+            data-action="course"
+            aria-label="3D course guide"
+            title="3D course guide"
+          >
+            <svg><use href="#map" /></svg><span>3D course</span>
+          </button>
+          <button class="round" data-action="records" title="Personal bests" aria-label="Personal bests">
+            <svg><use href="#trophy" /></svg>
+          </button>
+          <button class="round" data-action="guide" title="How to play" aria-label="How to play">
+            <svg><use href="#gamepad" /></svg>
+          </button>
+          <button class="round" data-action="sound" title="Mute sound" aria-label="Mute sound">
+            <svg><use href="#audio" /></svg>
+          </button>
+        </nav>
+      </div>
+      <div class="paddock">
+        <div class="controls">
+          <section id="garage">
+            <h2><i></i>Car class</h2>
+            <div class="cars choice" role="group" aria-label="Car class" data-key="car">
+              <button aria-pressed="true">
+                <i
+                  ><svg><use href="#check" /></svg></i
+                ><img src="media/car0.webp" alt="" />Vintage
+              </button>
+              <button aria-pressed="false">
+                <i
+                  ><svg><use href="#check" /></svg></i
+                ><img src="media/car1.webp" alt="" />Gran Turismo
+              </button>
+              <button aria-pressed="false">
+                <i
+                  ><svg><use href="#check" /></svg></i
+                ><img src="media/car2.webp" alt="" />Single-seater
+              </button>
+            </div>
+          </section>
+          <section id="conditions">
+            <div class="setting">
+              <h2><i></i>Time of day</h2>
+              <div class="switch choice" role="group" aria-label="Time of day" data-key="night">
+                <button aria-pressed="true">
+                  <svg><use href="#sun" /></svg>Day
+                </button>
+                <button aria-pressed="false">
+                  <svg><use href="#moon" /></svg>Night
+                </button>
+              </div>
+            </div>
+            <div class="setting">
+              <h2><i></i>Weather</h2>
+              <div class="switch choice" role="group" aria-label="Weather" data-key="weather">
+                <button aria-pressed="true">
+                  <svg><use href="#cloud" /></svg>Normal
+                </button>
+                <button aria-pressed="false">
+                  <svg><use href="#rain" /></svg>Rain
+                </button>
+                <button aria-pressed="false">
+                  <svg><use href="#snow" /></svg>Snow
+                </button>
+              </div>
+            </div>
+          </section>
+          <section id="launch">
+            <div id="facts">
+              <div>
+                <h2>Distance</h2>
+                <strong
+                  ><svg><use href="#road" /></svg>5.031 <small>km</small></strong
+                >
+              </div>
+              <div>
+                <h2>Ascent</h2>
+                <strong
+                  ><svg><use href="#uphill" /></svg>380 <small>m</small></strong
+                >
+              </div>
+            </div>
+            <button id="start" data-action="start" class="primary">
+              <svg><use href="#flag" /></svg>Start Race
+            </button>
+          </section>
+        </div>
+      </div>
+    </main>
+    <section id="play" hidden aria-label="Race">
+      <canvas id="world"></canvas>
+      <div class="topHud">
+        <div class="timer">
+          <span
+            ><svg><use href="#clock" /></svg>Race time</span
+          ><b id="timer">00:00.000</b>
+          <div id="delta" hidden></div>
+        </div>
+        <div class="progress">
+          <div>
+            <span>San Marco</span><strong id="kilometers">0.00 km</strong><span>San Giacomo</span>
+          </div>
+          <div class="track"><div id="advance"></div></div>
+        </div>
+        <nav class="utility" aria-label="Race options">
+          <button
+            data-action="camera"
+            class="round"
+            title="Change camera (C)"
+            aria-label="Change camera"
+          >
+            <svg><use href="#camera" /></svg>
+          </button>
+          <button data-action="expand" class="round" title="Full screen" aria-label="Full screen">
+            <svg><use href="#expand" /></svg>
+          </button>
+          <button data-action="sound" class="round" aria-label="Mute sound">
+            <svg><use href="#audio" /></svg>
+          </button>
+          <button data-action="pause" class="round" aria-label="Pause" title="Pause">
+            <svg><use href="#pause" /></svg>
+          </button>
+        </nav>
+      </div>
+      <div id="explore" hidden>
+        <div class="exploreTitle">
+          <h2><i></i>Explore SP76</h2>
+          <strong id="landmark"></strong>
+        </div>
+        <nav class="utility" aria-label="Course view controls">
+          <button
+            data-action="route"
+            id="traceToggle"
+            class="secondary"
+            aria-pressed="true"
+            title="Show or hide the route"
+          >
+            <svg><use href="#map" /></svg>Route
+          </button>
+          <button
+            data-action="courseExit"
+            class="round"
+            aria-label="Exit course view"
+            title="Exit course view"
+          >
+            <svg><use href="#close" /></svg>
+          </button>
+        </nav>
+        <div class="driveBar">
+          <div class="roadReadout"><span id="metres"></span><span id="elevation"></span></div>
+          <input
+            id="scrub"
+            type="range"
+            min="0"
+            max="5031"
+            value="0"
+            step="1"
+            aria-label="Location on the course"
+          />
+          <div class="driveTools">
+            <button data-action="backLand" class="secondary">Previous</button>
+            <button data-action="nextLand" class="secondary">Next</button>
+            <button data-action="camera" id="changeView" class="secondary">
+              <svg><use href="#camera" /></svg><span>Drone</span>
+            </button>
+            <button data-action="start" class="primary">Start race</button>
+          </div>
+        </div>
+        <div class="orbitHelp" id="orbitHelp">Drag to orbit · Scroll to zoom</div>
+      </div>
+      <div id="stageLocation">
+        <svg><use href="#pin" /></svg><span id="currentPlace"></span>
+      </div>
+      <div id="splitTime" hidden></div>
+      <div id="warning" hidden>
+        <svg viewBox="0 0 42 42"><path id="turn" d="" /></svg>
+        <div><b id="note"></b><span id="dist"></span></div>
+      </div>
+      <div id="count" hidden></div>
+      <div id="hint" hidden></div>
+      <div class="speedo">
+        <div><b id="speed">0</b><span>km/h</span><strong id="gear">1</strong></div>
+        <div class="tach"><div id="rpm"></div></div>
+      </div>
+      <div id="height">
+        <svg><use href="#uphill" /></svg><b id="alt">705 m</b>
+      </div>
+      <div id="touch">
+        <div>
+          <button data-ctrl="left" aria-label="Steer left">
+            <svg viewBox="0 0 32 32"><path d="M21 5 10 16l11 11" /></svg></button
+          ><button data-ctrl="right" aria-label="Steer right">
+            <svg viewBox="0 0 32 32"><path d="m11 5 11 11-11 11" /></svg>
+          </button>
+        </div>
+        <div><button data-ctrl="brake">Brake</button><button data-ctrl="gas">Gas</button></div>
+      </div>
+      <div id="preparing" hidden>
+        <div><i class="italy"></i>Loading Cronoscalata</div>
+        <small>San Marco · San Giacomo</small>
+      </div>
+    </section>
+    <dialog id="modal" aria-labelledby="modalHeading"><div id="contents"></div></dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
